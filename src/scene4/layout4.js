@@ -16,6 +16,8 @@ export const CARDS = [
   // Card 1 (Top Left — replaces "Timeless Experiences")
   {
     id: 'p01_timeless',
+    slot: '01',
+    shortTitle: 'Experience & Roles',
     type: 'timeline',
     eyebrow: 'CAREER CHRONOLOGY // 5 INDUSTRY INTERNSHIPS',
     title: 'Experience & Roles',
@@ -74,6 +76,8 @@ export const CARDS = [
   // Card 4 (Original: "More Than A Game")
   {
     id: 'p02_game',
+    slot: '04',
+    shortTitle: 'CTF & Competitions',
     type: 'ctf',
     eyebrow: 'OPERATIONAL VICTORIES // COMPETITIVE INTEL',
     title: 'CTF & Competitions',
@@ -118,6 +122,8 @@ export const CARDS = [
   // Card 2 (Top Center — replaces "Build Without Limits")
   {
     id: 'p03_build',
+    slot: '02',
+    shortTitle: 'Featured Projects',
     type: 'projects',
     eyebrow: 'PRIMARY ARSENAL // FLAGSHIP DEFENSE SYSTEMS',
     title: 'Featured Projects',
@@ -164,6 +170,8 @@ export const CARDS = [
   // Card 3 (Top Right — replaces "Driven by Better Design")
   {
     id: 'p04_driven',
+    slot: '03',
+    shortTitle: 'Blue Team Systems',
     type: 'architecture',
     eyebrow: 'SYSTEM ARCHITECTURE // BLUE TEAM RESILIENCE',
     title: 'Blue Team & Systems Architecture',
@@ -198,6 +206,8 @@ export const CARDS = [
   // Card 5 (Original: "Your Ideas In Motion")
   {
     id: 'p05_ideas',
+    slot: '05',
+    shortTitle: 'Interactive Demos',
     type: 'demos',
     eyebrow: 'LIVE DEPLOYMENTS // INTERACTIVE TOOLS',
     title: 'Interactive Demos',
@@ -234,6 +244,8 @@ export const CARDS = [
   // Card 6 (Original: "Sound...")
   {
     id: 'p06_sound',
+    slot: '06',
+    shortTitle: 'Custom Tooling',
     type: 'tooling',
     eyebrow: 'CUSTOM UTILITIES // DEFENSE SCRIPTS',
     title: 'Custom Tooling & CLI',
@@ -267,6 +279,8 @@ export const CARDS = [
   // Card 7 (Original: "Good Food Brighter Moods")
   {
     id: 'p07_food',
+    slot: '07',
+    shortTitle: 'Origin & Bio',
     type: 'bio',
     eyebrow: 'OPERATOR DOSSIER // BACKGROUND',
     title: 'Origin & Bio',
@@ -293,6 +307,8 @@ export const CARDS = [
   // Card 8 (Original: "Travel Explore Belong")
   {
     id: 'p08_travel',
+    slot: '08',
+    shortTitle: 'Research & Papers',
     type: 'research',
     eyebrow: 'PEER-REVIEWED RESEARCH // PUBLICATIONS',
     title: 'Vulnerabilities & Research',
@@ -321,6 +337,8 @@ export const CARDS = [
   // Card 9 (Original: "Find Your Space")
   {
     id: 'p09_space',
+    slot: '09',
+    shortTitle: 'Credentials & Certs',
     type: 'certifications',
     eyebrow: 'VERIFIED CREDENTIALS // ACCREDITATIONS',
     title: 'Credentials & Certifications',
@@ -369,6 +387,8 @@ export const CARDS = [
   // Card 10 (Original: "Play Create Repeat")
   {
     id: 'p10_play',
+    slot: '10',
+    shortTitle: 'Open Source',
     type: 'opensource',
     eyebrow: 'OPEN REPOSITORIES // COMMUNITY IMPACT',
     title: 'Open Source & Community',
@@ -407,6 +427,8 @@ export const CARDS = [
   // Card 11 (Bottom Left — replaces "Designing A Cleaner Tomorrow")
   {
     id: 'p11_cleaner',
+    slot: '11',
+    shortTitle: 'Core Arsenal & Skills',
     type: 'skills',
     eyebrow: 'TECHNICAL ARSENAL // CORE COMPETENCIES',
     title: 'Core Arsenal & Skills',
@@ -445,6 +467,8 @@ export const CARDS = [
   // Card 12 (Bottom Right — replaces "Small Steps Big Change")
   {
     id: 'p12_steps',
+    slot: '12',
+    shortTitle: 'Connect & Contact',
     type: 'contact',
     eyebrow: 'ESTABLISH LINK // SECURE CHANNEL',
     title: 'Connect & Contact',

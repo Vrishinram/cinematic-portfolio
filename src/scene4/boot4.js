@@ -49,14 +49,17 @@ export async function initGallery() {
     el.type = 'button';
     el.className = 'g-card';
     el.dataset.i = String(i);
-    el.setAttribute('aria-label', `Project — ${c.title}`);
+    el.setAttribute('aria-label', `Sector ${c.slot || i + 1} — ${c.title}`);
     el.style.setProperty('--tint',
       `rgba(${c.tint.map((v, k) => k < 3 ? Math.round(v * 255) : v)}, 0.5)`);
     el.style.zIndex = String(10 + Math.round((1 - c.depth) * 20));
     el.style.setProperty('--i', String(i));   // float dephasing
     el.innerHTML = `<span class="g-card__in">`
-      + `<img src="public/projects/${c.id}.png" alt="" `
-      + `draggable="false" loading="eager" decoding="async"></span>`;
+      + `<img src="public/projects/${c.id}.png" alt="" draggable="false" loading="eager" decoding="async">`
+      + `<span class="g-card__hud">`
+      + `<span class="g-card__hud-num">${c.slot || String(i + 1).padStart(2, '0')}</span>`
+      + `<span class="g-card__hud-title">${c.shortTitle || c.title}</span>`
+      + `</span></span>`;
     deck.appendChild(el);
     return el;
   });
@@ -110,7 +113,12 @@ export async function initGallery() {
     el.addEventListener('click', (e) => {
       e.stopPropagation();
       const c = CARDS[i];
-      eyebrowEl.textContent = c.eyebrow || 'SYSTEM DOSSIER // CLASSIFIED';
+      modal.style.setProperty('--card-tint',
+        `rgba(${c.tint.map((v, k) => k < 3 ? Math.round(v * 255) : v)}, 0.6)`);
+      modal.style.setProperty('--card-tint-solid',
+        `rgb(${c.tint.slice(0, 3).map(v => Math.round(v * 255)).join(',')})`);
+
+      eyebrowEl.innerHTML = `<span class="g-modal__slot-badge">SECTOR ${c.slot || String(i + 1).padStart(2, '0')}</span> // ${c.eyebrow || 'SYSTEM DOSSIER'}`;
       titleEl.textContent = c.title;
       subtitleEl.textContent = c.subtitle || c.desc || '';
 
@@ -225,7 +233,7 @@ export async function initGallery() {
         callout.className = 'g-arch-callout';
         callout.innerHTML = `
           <div class="g-arch-callout__title">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#00e5ff" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#d8b183" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             <span>Autonomous Defensive Resilience Engine</span>
           </div>
           <p class="g-arch-callout__text">
@@ -299,7 +307,7 @@ export async function initGallery() {
             <div class="g-dcard__links">
               <a class="g-modal__btn g-modal__btn--live" href="${d.live}" target="_blank" rel="noopener noreferrer">
                 <span>Launch Tool</span>
-                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3" fill="#00FF88"/><path d="M4 12 L12 4 M6 4 H12 V10"/></svg>
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3" fill="#ff9d42"/><path d="M4 12 L12 4 M6 4 H12 V10"/></svg>
               </a>
               <a class="g-pcard__link" href="${d.github}" target="_blank" rel="noopener noreferrer">
                 <span>GitHub Source</span>
@@ -493,7 +501,7 @@ export async function initGallery() {
         const outroBtn = document.createElement('button');
         outroBtn.type = 'button';
         outroBtn.className = 'g-modal__btn g-modal__btn--outro';
-        outroBtn.style.background = 'linear-gradient(135deg, #00FF88, #00E5FF)';
+        outroBtn.style.background = 'linear-gradient(135deg, #d8b183, #ff9d42)';
         outroBtn.style.color = '#04080F';
         outroBtn.style.fontWeight = '700';
         outroBtn.innerHTML = `
