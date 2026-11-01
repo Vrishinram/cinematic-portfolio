@@ -19,49 +19,49 @@ export const CARDS = [
     type: 'timeline',
     eyebrow: 'CAREER CHRONOLOGY // 5 INDUSTRY INTERNSHIPS',
     title: 'Experience & Roles',
-    subtitle: 'Hands-on enterprise defense, threat hunting, SIEM operations & penetration testing',
-    desc: '5 industry internships across security operations, SOC telemetry, and ethical red-team assessments.',
-    tags: ['Splunk SIEM', 'Vulnerability Assessment', 'Nessus', 'Wireshark', 'OWASP Top 10', 'Snort IDS'],
+    subtitle: 'SOC operations, threat intelligence, SIEM correlation & AI/LLM security',
+    desc: '5 industry internships across SIEM triage, protocol anomaly isolation, AI agent red-teaming, and security automation.',
+    tags: ['Splunk SIEM', 'Wireshark DPI', 'LangChain Agents', 'Nmap', 'MITRE ATT&CK', 'BruteShield'],
     timeline: [
       {
-        role: 'Cyber Security Intern',
+        role: 'Cybersecurity Intern',
+        company: 'DG Interns Hub',
+        period: 'Remote | Aug 2026 – Present',
+        metrics: '1,400+ packets DPI · Nmap Attack Surface Mapping · DAI & 802.1X',
+        summary: 'Inspected 1,400+ packets across DNS queries, TCP handshakes, and TLS 1.3 sessions using Wireshark deep packet inspection. Mapped attack surfaces via Nmap OS fingerprinting. Hardened perimeter resilience against ARP poisoning and TCP SYN flood DoS via Dynamic ARP Inspection (DAI) and 802.1X controls.',
+        skills: ['Wireshark', 'Nmap', 'TLS 1.3', 'DAI', '802.1X', 'TCP/IP']
+      },
+      {
+        role: 'AI Fluency Intern',
+        company: 'FlyRank Corp. (FlyRank.ai)',
+        period: 'Remote | Jul 2026 – Sep 2026',
+        metrics: 'Agentic Workflows · Prompt Injection Red-Teaming · Guardrail Benchmark',
+        summary: 'Engineered autonomous reasoning pipelines and agentic AI workflows using LangChain and LLM APIs. Hardened generative AI apps against prompt injection, jailbreaking, and data exfiltration. Mitigated model hallucinations and output drift by establishing automated benchmark suites and guardrails.',
+        skills: ['LangChain', 'LLM APIs', 'Red Teaming', 'Guardrails', 'Prompt Defense']
+      },
+      {
+        role: 'Cybersecurity Intern',
+        company: 'Virtual Works Lab (by Emogi)',
+        period: 'Remote | May 2026 – Jun 2026',
+        metrics: 'BruteShield Defense · -70% Recon Duration · 92%+ NLP Precision',
+        summary: 'Engineered BruteShield, a login defense mechanism enforcing progressive account lockout and real-time malicious IP flagging. Deployed multi-threaded Python port scanner scanning full Class-C subnet <30s. Built NLP email threat classifier (Random Forest + TF-IDF) with 92%+ precision on 10,000+ samples. Authored layered XOR encryption utility.',
+        skills: ['BruteShield', 'Subnet Scanner', 'Random Forest', 'NLP', 'XOR Crypto']
+      },
+      {
+        role: 'Cybersecurity Intern',
+        company: 'Thiranex',
+        period: 'Hybrid | Apr 2026 – May 2026',
+        metrics: '-40% Assessment Overhead · Decreased MTTD · MITRE ATT&CK Alignment',
+        summary: 'Cut manual vulnerability assessment effort by 40% with 3+ Python security automation scripts simulating credential spraying, privilege escalation, and port exploitation. Decreased MTTD by prototyping an autonomous log-analysis agent across 5+ heterogeneous log streams aligned with MITRE ATT&CK.',
+        skills: ['Security Automation', 'Python', 'MTTD Optimization', 'MITRE ATT&CK']
+      },
+      {
+        role: 'Cybersecurity Analyst Intern',
         company: 'Vetri Technologies',
-        period: 'Aug 2025 – Sep 2025',
-        metrics: '50k+ logs/shift · 15+ CVEs remediated · -25% false positives',
-        summary: 'Enterprise vulnerability assessments using Nessus, Nmap, and Wireshark. Monitored 50,000+ security events per shift in Splunk SIEM; tuned detection thresholds to cut false positives by 25%. Penned end-to-end vulnerability remediation reports.',
-        skills: ['Splunk', 'Nessus', 'Wireshark', 'Nmap', 'Threat Triage']
-      },
-      {
-        role: 'Cyber Security Intern',
-        company: 'Cyber Aura',
-        period: 'Dec 2024 – Feb 2025',
-        metrics: 'OWASP Top 10 · Metasploit · 35% risk reduction',
-        summary: 'Executed web application penetration tests targeting SQLi, XSS, and broken auth. Collaborated in red-teaming simulations and incident response playbook development, driving a 35% reduction in incident reaction latency.',
-        skills: ['Burp Suite', 'Metasploit', 'OWASP Top 10', 'Red Teaming']
-      },
-      {
-        role: 'Cyber Security & Ethical Hacking Intern',
-        company: 'SkillCraft Technology',
-        period: 'Oct 2024 – Nov 2024',
-        metrics: 'Snort Rule Synthesis · Deep Packet Inspection · Sandboxing',
-        summary: 'Captured live network traffic, analyzed malicious beaconing patterns with Wireshark, and authored custom Snort IDS signatures to block emerging attack vectors.',
-        skills: ['Snort IDS', 'Packet Inspection', 'Malware Analysis']
-      },
-      {
-        role: 'Cyber Security Intern',
-        company: 'Brainwave Matrix Solutions',
-        period: 'Sep 2024 – Oct 2024',
-        metrics: 'Cryptographic Audit · TLS 1.3 · Authentication Hardening',
-        summary: 'Audited enterprise web endpoints for cryptographic posture, validated TLS 1.3 certificate chains, and verified bcrypt/Argon2 password hashing architectures.',
-        skills: ['Cryptographic Audit', 'TLS 1.3', 'Access Control']
-      },
-      {
-        role: 'Network Security Virtual Intern',
-        company: 'Fortinet / AICTE',
-        period: 'Jun 2024 – Jul 2024',
-        metrics: 'FortiGate NGFW · SD-WAN Security · UTM & IPS Inspection',
-        summary: 'Configured FortiGate next-gen firewall policies, application control, and SD-WAN routing. Deployed UTM profiles for intrusion prevention (IPS) and SSL/TLS inspection.',
-        skills: ['FortiGate', 'UTM / IPS', 'Firewall Policies']
+        period: 'Onsite | Dec 2025 – Jan 2026',
+        metrics: '50+ alerts/shift · >60% false-positive suppression · 5+ Splunk rules',
+        summary: 'Triaged 50+ security alerts per shift within an active SOC environment, suppressing >60% false-positives through systematic alert validation. Authored and deployed 5+ custom Splunk SIEM correlation rules. Analyzed 100+ MB daily traffic captures with Wireshark and Splunk, isolating 3+ verified anomalies/week.',
+        skills: ['Splunk SIEM', 'SOC Triage', 'Correlation Rules', 'Wireshark', 'Log Analysis']
       }
     ],
     box: [213, 72, 384, 273], depth: 0.45,
@@ -77,31 +77,35 @@ export const CARDS = [
     type: 'ctf',
     eyebrow: 'OPERATIONAL VICTORIES // COMPETITIVE INTEL',
     title: 'CTF & Competitions',
-    subtitle: 'National hackathon victories, global CTF rankings & red-team benchmarks',
-    desc: 'Battle-tested offensive and defensive triage in national hackathons and competitive capture-the-flag leagues.',
-    tags: ['IIT Madras 1st Place', 'TryHackMe Top 10%', 'SIH Finalist', 'PicoCTF', 'HTB'],
+    subtitle: 'National hackathon victories, ethical hacking awards & security challenges',
+    desc: 'Battle-tested offensive and defensive triage in national hackathons and competitive leagues.',
+    tags: ['IIT Madras 1st Place', 'XRVerse 1st Prize', 'ERP-Design 1st Prize', "AVINYA '25", "ICIAAIEA '24"],
     stats: [
-      { label: '1st Place', value: 'National Hackathon (IIT Madras)' },
-      { label: 'Top 10%', value: 'TryHackMe Global' },
-      { label: 'Finalist', value: 'Smart India Hackathon' },
-      { label: '150+', value: 'Flags Captured' }
+      { label: '1st Place', value: 'Ethical Hacking (IIT Madras)' },
+      { label: '1st Prize', value: 'XRVerse Security Challenge' },
+      { label: '1st Prize', value: 'ERP-Design (DSU)' },
+      { label: '1st Prize', value: "AVINYA '25 Strategic Solving" }
     ],
     highlights: [
       {
-        event: 'IIT Madras Shaastra / National Hackathon — 1st Place Winner',
-        detail: 'Engineered an autonomous defensive triage pipeline responding to live red-team adversary attacks. Outperformed 100+ national engineering teams under time constraints.'
+        event: '1st Place — Ethical Hacking Hackathon (Techgyan @ IIT Madras Research Park)',
+        detail: 'Engineered an autonomous defensive triage pipeline and executed red-team exploitation strategies against live targets, securing 1st place among national teams.'
       },
       {
-        event: 'Smart India Hackathon (SIH) — Regional Finalist',
-        detail: 'Architected an automated IoT device security monitor integrating decentralized anomaly detection for smart municipal infrastructure.'
+        event: "1st Prize — XRVerse Security Challenge ('City Cruise', VISTAQuest 2K26)",
+        detail: 'Recognized for designing resilient cryptographic verification and secure spatial systems under adversarial constraints.'
       },
       {
-        event: 'TryHackMe & Hack The Box — Top 10% Global Ranking',
-        detail: 'Completed 80+ intensive challenge machines spanning Active Directory attacks, binary exploitation, memory forensics, and web privilege escalation.'
+        event: '1st Prize — ERP-Design Competition (DSU Trichy)',
+        detail: 'Architected enterprise resource planning security model enforcing strict role-based access control (RBAC) and audit logging.'
       },
       {
-        event: 'Cyber Aura CTF & University Competitions',
-        detail: 'Authored challenge architectures, created cryptographic puzzles, and captured first-blood flags in reverse engineering and packet forensics.'
+        event: "1st Prize — Strategic Problem Solving (AVINYA '25)",
+        detail: 'Won 1st prize resolving complex threat escalation scenarios and designing incident response mitigation playbooks.'
+      },
+      {
+        event: "Paper Presentation — ICIAAIEA '24",
+        detail: 'Presented empirical research on adversarial prompt mitigation and hybrid intelligence for network defense.'
       }
     ],
     box: [63, 251, 428, 269], depth: 0.25,
@@ -118,36 +122,36 @@ export const CARDS = [
     eyebrow: 'PRIMARY ARSENAL // FLAGSHIP DEFENSE SYSTEMS',
     title: 'Featured Projects',
     subtitle: 'Autonomous AI SOCs, real-time LLM firewalls, and enterprise security proxies',
-    desc: 'Flagship engineering projects bridging machine learning, generative AI security, and production blue-team infrastructure.',
-    tags: ['Autonomous SOC', 'LLM Security', 'Prompt Injection', 'Deep Learning', 'FastAPI'],
+    desc: 'Flagship systems bridging deep learning intrusion detection, agentic SOC triage, and LLM middleware proxies.',
+    tags: ['Autonomous SOC', 'LLM Red Teaming', 'PromptShield', 'ARGUS', 'MITRE ATT&CK', 'NIST CSF 2.0'],
     projects: [
       {
-        name: 'Cybersicker — Dual-Core Autonomous SOC AI',
-        badge: 'Flagship AI Agent',
-        summary: 'Dual-core autonomous SOC combining an LLM agentic engine (Gemini 2.5 Flash + LangChain) with a deep learning autoencoder. Detects 5+ IoT attack types with 95%+ accuracy and generates instant containment rules.',
-        stack: ['Python', 'LangChain', 'Gemini 2.5', 'TensorFlow', 'ChromaDB', 'Streamlit'],
+        name: 'Cybersicker — Autonomous Agentic SOC AI Platform',
+        badge: 'Flagship Agentic SOC',
+        summary: 'Dual-core SOC platform combining deep autoencoders with an LLM agentic engine (Gemini + LangChain), achieving 95%+ detection accuracy on NSL-KDD across botnet, DDoS, and ransomware. Features 5 autonomous investigation modules in Streamlit mapped to MITRE ATT&CK & NIST CSF 2.0.',
+        stack: ['Python', 'LangChain', 'Gemini', 'TensorFlow', 'Streamlit', 'MITRE ATT&CK'],
         github: 'https://github.com/Vrishinram/Cybersicker'
       },
       {
-        name: 'PromptShield — LLM Security Middleware & Proxy',
-        badge: 'AI Firewall',
-        summary: 'Real-time defense proxy sitting between user prompts and foundation models. Intercepts jailbreaks, prompt injections, and system prompt exfiltration attempts with sub-50ms latency.',
-        stack: ['AI Security', 'LLM Red Teaming', 'FastAPI', 'Regex Engine'],
+        name: 'PromptShield — Defensive AI Security Middleware & Telemetry',
+        badge: 'AI Firewall Proxy',
+        summary: 'Multi-layered defensive security middleware protecting LLMs against prompt injection, jailbreaking, indirect injection, and system prompt leaks with sub-50ms latency. Implements hybrid pattern matching and semantic intent scoring aligned to OWASP Top 10 for LLMs.',
+        stack: ['FastAPI', 'Python', 'Docker', 'OWASP Top 10 for LLMs', 'Regex Engine'],
         github: 'https://github.com/Vrishinram/PromptShield'
       },
       {
-        name: 'ARGUS — Enterprise LLM Gateway & Safety Proxy',
+        name: 'ARGUS — Enterprise LLM Security Gateway & PII Redaction Proxy',
         badge: 'Enterprise Proxy',
-        summary: 'Enterprise LLM gateway enforcing real-time PII redaction, token-bucket rate limiting, safety boundary checks, and automated compliance telemetry before payload transmission.',
-        stack: ['Docker', 'PII Redaction', 'Safety Proxy', 'Python', 'Redis'],
+        summary: 'High-performance defensive reverse proxy intercepting adversarial queries before model execution, enforcing automated PII egress redaction via regex token masking, fine-grained policies, and dynamic API rate-limiting.',
+        stack: ['FastAPI', 'Python', 'Pydantic', 'REST APIs', 'Docker'],
         github: 'https://github.com/Vrishinram/ARGUS'
       },
       {
-        name: 'CyAuth — Production-Grade Auth Platform',
-        badge: 'Authentication',
-        summary: 'Full-stack authentication platform engineered with bcrypt password hashing, cryptographically signed JWT sessions, and IP-rate limiting conforming to OWASP Top 10 standards.',
-        stack: ['Node.js', 'Express', 'React', 'JWT', 'Bcrypt'],
-        github: 'https://github.com/Vrishinram/CyAuth'
+        name: 'BruteShield & Security Tooling Suite',
+        badge: 'Authentication & Recon',
+        summary: 'Login defense mechanism enforcing progressive account lockout and real-time IP blacklisting. Coupled with a multi-threaded Python subnet scanner auditing Class-C ranges in under 30 seconds.',
+        stack: ['Python', 'Socket', 'Multi-Threading', 'Defense Engineering'],
+        github: 'https://github.com/Vrishinram/BruteShield'
       }
     ],
     box: [566, 41, 471, 288], depth: 0.6,
@@ -165,23 +169,23 @@ export const CARDS = [
     title: 'Blue Team & Systems Architecture',
     subtitle: 'Dual-core autonomous SOC pipeline, MITRE ATT&CK mapping & threat mitigation',
     desc: 'High-reliability defensive architecture coupling deep learning telemetry anomaly detection with agentic AI incident response.',
-    tags: ['Autonomous SOC', 'Splunk SIEM', 'MITRE ATT&CK', 'Zero Trust', 'Agentic Triage'],
+    tags: ['Autonomous SOC', 'Splunk SIEM', 'MITRE ATT&CK', 'NIST CSF 2.0', 'Agentic Triage'],
     pipeline: [
       {
-        stage: '01. Telemetry Ingestion & Normalization',
-        detail: 'Continuous stream ingestion of 50,000+ events per shift via Splunk SIEM and Syslog. Data parsed into standardized CEF/JSON vectors for real-time inspection.'
+        stage: '01. Telemetry Ingestion & Deep Packet Normalization',
+        detail: 'Continuous stream ingestion of live traffic (DNS queries, TCP handshakes, TLS 1.3) and system logs via Splunk SIEM and Syslog. Data parsed into standardized vectors for real-time inspection.'
       },
       {
         stage: '02. Hybrid Deep Learning Anomaly Detection',
-        detail: 'Trained Autoencoders and IMFOHDL neural models calculate reconstruction error deviations against baseline network traffic, flagging zero-day behavioral anomalies.'
+        detail: 'Deep autoencoders calculate reconstruction error deviations against baseline network traffic, flagging zero-day behavioral anomalies and suppressing over 60% of false-positive alarms.'
       },
       {
-        stage: '03. Agentic Triage (LangChain + Gemini 2.5)',
-        detail: 'Autonomous reasoning engine retrieves historical incident memory from ChromaDB vector store, correlates indicators against MITRE ATT&CK TTPs, and establishes blast radius.'
+        stage: '03. Agentic Triage (LangChain + Gemini)',
+        detail: 'Autonomous reasoning engine correlates indicators across 5+ heterogeneous log streams, maps techniques directly to MITRE ATT&CK and NIST CSF 2.0, and establishes blast radius.'
       },
       {
         stage: '04. Automated Mitigation & Rule Synthesis',
-        detail: 'Synthesizes iptables/Snort rules on the fly, triggers quarantine policies across firewall edges, and broadcasts human-readable incident briefs to security teams in under 2 seconds.'
+        detail: 'Synthesizes firewall and Snort rules on the fly, enforces DAI & 802.1X controls, and dispatches actionable incident briefs to security teams in under 2 seconds.'
       }
     ],
     box: [998, 95, 460, 377], depth: 0.45,
@@ -235,21 +239,21 @@ export const CARDS = [
     title: 'Custom Tooling & CLI',
     subtitle: 'Bespoke automation tools, high-speed scanners & cryptographic analyzers',
     desc: 'Custom scripts, reconnaissance tools, and automation bots built for defensive and offensive operations.',
-    tags: ['Multi-Threading', 'TCP/IP', 'Subnet Recon', 'Python', 'Snort Generator'],
+    tags: ['Multi-Threading', 'TCP/IP', 'Subnet Recon', 'Python', 'XOR Crypto'],
     tools: [
       {
-        name: 'Port-Checker (Subnet Scanner)',
-        desc: 'High-speed multi-threaded TCP scanner auditing a full Class-C /24 subnet (254 hosts × 100 ports) in under 30 seconds with a real-time web UI, cutting recon time by 70%.',
+        name: 'Multi-Threaded Port Scanner',
+        desc: 'High-speed Python port scanner capable of enumerating a full Class-C subnet in under 30 seconds, reducing reconnaissance duration by 70%.',
         github: 'https://github.com/Vrishinram/Port-Checker'
       },
       {
-        name: 'XOR & AES Custom Obfuscator',
-        desc: 'Security research script demonstrating heuristic evasion and signature bypass analysis for forensic intrusion testing.',
+        name: 'Layered XOR Encryption Utility',
+        desc: 'Security research script demonstrating layered XOR encryption and role-based access control across 3+ internal asset categories.',
         github: 'https://github.com/Vrishinram'
       },
       {
-        name: 'Snort Signature Synthesizer',
-        desc: 'Automated Python script parsing PCAP network stream captures into validated Snort 3 rule definitions.',
+        name: 'Security Automation Suite',
+        desc: '3+ Python automation scripts simulating credential spraying, privilege escalation, and port exploitation, cutting assessment overhead by 40%.',
         github: 'https://github.com/Vrishinram'
       }
     ],
@@ -266,17 +270,17 @@ export const CARDS = [
     type: 'bio',
     eyebrow: 'OPERATOR DOSSIER // BACKGROUND',
     title: 'Origin & Bio',
-    subtitle: 'Cybersecurity engineer, academic scholar & university tech lead',
-    desc: 'Driven by building autonomous defense systems that safeguard digital frontiers.',
-    tags: ['B.Tech Cybersecurity', 'DSU Bengaluru', 'NEXUS \'26', 'Cyber Aura \'25'],
+    subtitle: 'Cybersecurity engineer, academic scholar & university tech fest lead',
+    desc: 'Fourth-year B.Tech Cybersecurity student with 5 industry internships and published research.',
+    tags: ['B.Tech Cybersecurity', 'DSU Trichy', 'CGPA 7.3', "NEXUS '26 Lead", "Cyber Aura '25"],
     bioData: {
-      degree: 'B.Tech in Computer Science & Engineering (Cybersecurity)',
-      institution: 'Dayananda Sagar University (DSU), Bengaluru',
-      philosophy: '"Security is not a friction layer or a checklist; it is the structural integrity of autonomous systems."',
+      degree: 'B.Tech in Computer Science and Engineering (Cybersecurity) | Current CGPA: 7.3 / 10.0',
+      institution: 'Dhanalakshmi Srinivasan University (DSU), Trichy (Aug 2023 – Expected 2027)',
+      philosophy: '"Security is not an afterthought or friction; it is the structural integrity of autonomous systems."',
       leadership: [
-        'Student Coordinator & Technical Lead for NEXUS \'26, orchestrating university-wide technical symposia and hackathons.',
-        'Core Lead for Cyber Aura \'25, designing CTF challenges and mentoring 120+ undergraduates in hands-on ethical hacking.',
-        'Active member of university cybersecurity and ethical hacking clubs, leading workshops on threat intelligence and malware reverse engineering.'
+        "Event Organizer & Lead Judge, NEXUS '26 National Tech Fest: Led 15+ coordinators across 6 tracks, hosted 200+ attendees, driving +35% YoY growth.",
+        "Lead Coordinator, Cyber Aura '25: Directed 4 CTF challenges and 2 expert masterclass sessions for 100+ cybersecurity participants.",
+        'Coursework: Network Security, Digital Forensics, Cryptography, Incident Response & Handling, Operating Systems, DBMS, DSA, Cloud Security.'
       ]
     },
     box: [698, 366, 211, 204], depth: 1.0,
@@ -292,20 +296,20 @@ export const CARDS = [
     type: 'research',
     eyebrow: 'PEER-REVIEWED RESEARCH // PUBLICATIONS',
     title: 'Vulnerabilities & Research',
-    subtitle: 'Published research in hybrid deep learning for IoT intrusion detection',
-    desc: 'First-author peer-reviewed paper in IJNRD (Impact Factor 8.76) introducing IMFOHDL-ID.',
-    tags: ['IJNRD IF 8.76', 'BoT-IoT Dataset', '98.31% Accuracy', 'Deep Learning', 'ICIAAIEA \'24'],
+    subtitle: 'First-author peer-reviewed publication in hybrid deep learning for IoT defense',
+    desc: 'Published in IJNRD (Impact Factor 8.76, May 2026) introducing the IMFOHDL-ID architecture.',
+    tags: ['IJNRD IF 8.76', 'BoT-IoT Dataset', '98.31% Accuracy', 'Mayfly + LSTM-DSSAE', "ICIAAIEA '24"],
     researchData: {
-      title: 'Intrusion Detection System in IoT Environment Using Hybrid Deep Learning with Metaheuristic Feature Optimization',
-      journal: 'International Journal of Novel Research and Development (IJNRD), Volume 9, Issue 12',
+      title: 'Cyberattacks Detection Through IoT Environment via Hybrid Intelligence',
+      journal: 'International Journal of Novel Research and Development (IJNRD), IF: 8.76, Published May 2026',
       metrics: [
         { label: '98.31%', key: 'Accuracy' },
         { label: '92.09%', key: 'Precision' },
-        { label: '91.90%', key: 'F-Score' },
+        { label: '91.90%', key: 'F1-Score' },
         { label: '8.76', key: 'Impact Factor' }
       ],
-      abstract: 'Proposed IMFOHDL-ID, a novel intrusion detection framework combining hybrid deep learning architectures with metaheuristic feature selection on the comprehensive BoT-IoT dataset. Evaluated against 9 distinct IoT threat categories including DDoS, DoS, reconnaissance, and data theft, outperforming conventional ML baselines.',
-      conference: 'Conference presentation at ICIAAIEA \'24 covering adversarial prompt defenses in generative AI.'
+      abstract: 'Engineered IMFOHDL-ID, a novel IoT intrusion detection architecture integrating Improved Mayfly Optimization with an LSTM-DSSAE deep autoencoder. Outperformed 6 baseline models on the comprehensive BoT-IoT benchmark dataset across 9 distinct cyberattack categories including botnet, DDoS, and ransomware.',
+      conference: "Paper presentation at ICIAAIEA '24 covering adversarial mitigation and threat intelligence in autonomous AI architectures."
     },
     box: [844, 370, 195, 206], depth: 0.9,
     tint: [0.26, 0.32, 0.366]
@@ -320,45 +324,39 @@ export const CARDS = [
     type: 'certifications',
     eyebrow: 'VERIFIED CREDENTIALS // ACCREDITATIONS',
     title: 'Credentials & Certifications',
-    subtitle: 'ISO standards, LLM security expertise, and industry-recognized accreditations',
-    desc: 'Formal certifications in Information Security Management, red-teaming, and AI model safety.',
-    tags: ['ISO/IEC 27001', 'CLLMSE', 'CCEP', 'COFPS', 'Anthropic AI', 'Fortinet FCF'],
+    subtitle: 'ISO 27001 Lead Auditor, LLM security expert, and industry credentials',
+    desc: 'Certified in Information Security Management Systems, LLM red teaming, and fraud prevention.',
+    tags: ['ISO/IEC 27001', 'CLLMSE', 'CCEP', 'COFPS', 'Anthropic AI Fluency'],
     badges: [
       {
         code: 'ISO/IEC 27001:2022',
         name: 'Lead Auditor — Information Security Management Systems',
-        issuer: 'Exemplar Global / BSI',
+        issuer: 'Exemplar Global',
         desc: 'Mastered ISMS audit principles, compliance frameworks, vulnerability governance, and risk mitigation methodologies.'
       },
       {
         code: 'CLLMSE',
         name: 'Certified Large Language Model Security Expert',
-        issuer: 'AI Security Guild',
-        desc: 'Specialized in prompt injection defenses, model red-teaming, guardrail engineering, and foundation model safety.'
+        issuer: 'Global AI Security Council',
+        desc: 'Specialized in prompt injection mitigation, LLM red-teaming, output drift prevention, and model guardrails.'
       },
       {
         code: 'CCEP',
-        name: 'Certified Cybersecurity Engineering Professional',
-        issuer: 'Cybersecurity Institute',
-        desc: 'Comprehensive engineering coverage spanning network defense, endpoint security, and cryptographic architecture.'
+        name: 'Certified Cybersecurity Educator Professional',
+        issuer: 'Cybersecurity Education Institute',
+        desc: 'Verified expertise in cybersecurity pedagogical instruction, laboratory defense setups, and incident scenarios.'
       },
       {
         code: 'COFPS',
-        name: 'Certified Offensive & Forensic Pentest Specialist',
-        issuer: 'Red Team Academy',
-        desc: 'Penetration testing methodologies, privilege escalation, forensic log reconstruction, and artifact analysis.'
+        name: 'Certified Online Fraud Prevention Specialist',
+        issuer: 'Fraud Defense Alliance',
+        desc: 'Credential stuffing mitigation, authentication bypass prevention, and transactional security architecture.'
       },
       {
         code: 'Anthropic AI Fluency',
-        name: 'Certified Prompt Engineering & Safety Boundaries',
+        name: 'AI Fluency (Foundations, Capabilities, Builders)',
         issuer: 'Anthropic',
-        desc: 'Model capabilities, safety boundaries, prompt engineering, and conversational alignment.'
-      },
-      {
-        code: 'Fortinet FCF',
-        name: 'Fortinet Certified Fundamentals in Cybersecurity',
-        issuer: 'Fortinet NSE Institute',
-        desc: 'Enterprise network security operations, next-gen firewall architectures, and modern threat landscapes.'
+        desc: 'Comprehensive validation in foundation models, safety boundaries, prompt engineering, and conversational alignment.'
       }
     ],
     box: [988, 364, 231, 208], depth: 0.8,
@@ -376,22 +374,22 @@ export const CARDS = [
     title: 'Open Source & Community',
     subtitle: 'Open tools, public security repositories & educational knowledge sharing',
     desc: 'Sharing open-source security tools, reproducible research code, and student mentoring resources.',
-    tags: ['12+ Public Repos', 'Open Source', 'Security Research', 'GitHub'],
+    tags: ['GitHub Repos', 'Open Source', 'Security Research', 'Community'],
     repos: [
       {
-        name: 'Vrishinram/PromptShield',
-        desc: 'Defensive AI security console & prompt injection defense proxy.',
-        url: 'https://github.com/Vrishinram/PromptShield'
-      },
-      {
         name: 'Vrishinram/Cybersicker',
-        desc: 'Dual-core autonomous SOC combining LLM agents with deep learning.',
+        desc: 'Autonomous agentic SOC platform combining deep autoencoders with an LLM reasoning engine.',
         url: 'https://github.com/Vrishinram/Cybersicker'
       },
       {
-        name: 'Vrishinram/GuardRift',
-        desc: 'Automated red-teaming framework and jailbreak evaluation suite benchmarking LLM robustness.',
-        url: 'https://github.com/Vrishinram/GuardRift'
+        name: 'Vrishinram/PromptShield',
+        desc: 'Defensive AI security middleware protecting LLMs against prompt injection with sub-50ms latency.',
+        url: 'https://github.com/Vrishinram/PromptShield'
+      },
+      {
+        name: 'Vrishinram/ARGUS',
+        desc: 'Enterprise LLM security gateway enforcing automated PII egress redaction via regex token masking.',
+        url: 'https://github.com/Vrishinram/ARGUS'
       },
       {
         name: 'Vrishinram/Port-Checker',
@@ -412,25 +410,29 @@ export const CARDS = [
     type: 'skills',
     eyebrow: 'TECHNICAL ARSENAL // CORE COMPETENCIES',
     title: 'Core Arsenal & Skills',
-    subtitle: 'Comprehensive matrix of languages, security tools, AI platforms & protocols',
-    desc: 'Extensive stack spanning red-team tooling, blue-team SIEM pipelines, machine learning, and systems.',
-    tags: ['Python', 'Splunk', 'Wireshark', 'LangChain', 'Burp Suite', 'Docker'],
+    subtitle: 'Comprehensive matrix of languages, security tools, AI platforms & frameworks',
+    desc: 'Extensive stack spanning SOC operations, AI/LLM security, industry frameworks, and development.',
+    tags: ['Splunk SIEM', 'Wireshark', 'Python', 'LangChain', 'MITRE ATT&CK', 'NIST CSF 2.0'],
     skillMatrix: [
       {
-        category: 'Security Operations & SIEM',
-        items: ['Splunk SIEM (50k+ logs/shift)', 'Wireshark', 'Nessus', 'Nmap', 'Snort IDS', 'Burp Suite', 'Metasploit', 'Kali Linux', 'Ghidra']
+        category: 'Security Operations & Defense',
+        items: ['SOC Analysis', 'Incident Response', 'Threat Intelligence', 'Digital Forensics', 'SIEM Operations (Splunk)', 'Network Traffic Analysis (Wireshark)', 'Vulnerability Assessment (Nmap)', 'ICS/SCADA Basics', 'Kali Linux']
       },
       {
-        category: 'AI & Machine Learning',
-        items: ['LangChain', 'Gemini 2.5 Flash', 'TensorFlow', 'PyTorch', 'Scikit-Learn', 'ChromaDB Vector Store', 'Prompt Injection Defense']
+        category: 'AI & LLM Security',
+        items: ['LLM Red Teaming', 'Prompt Injection Mitigation', 'Jailbreak Defense', 'LLM Safety Evaluation', 'Agentic AI Architectures', 'RAG Architectures', 'OWASP Top 10 for LLMs', 'Guardrail Implementation']
       },
       {
-        category: 'Languages & Scripting',
-        items: ['Python (Advanced)', 'JavaScript / TypeScript', 'Bash / Shell', 'SQL', 'C / C++', 'HTML5 / CSS3']
+        category: 'Frameworks & Standards',
+        items: ['MITRE ATT&CK', 'NIST CSF 2.0', 'ISO/IEC 27001:2022 (Lead Auditor)', 'OWASP Top 10']
       },
       {
-        category: 'Cloud, Infrastructure & Protocols',
-        items: ['Docker', 'Linux Administration', 'TCP/IP & Subnetting', 'SSL/TLS & Cryptography', 'Git / GitHub', 'REST APIs', 'OWASP Top 10']
+        category: 'Languages & Tools',
+        items: ['Python', 'Bash/Shell Scripting', 'C', 'JavaScript (ES6+)', 'SQL', 'Docker', 'Autopsy', 'Cisco Packet Tracer', 'VMware', 'Metasploit', 'Git', 'VS Code']
+      },
+      {
+        category: 'AI & Development Frameworks',
+        items: ['LangChain', 'HuggingFace', 'Scikit-learn', 'TensorFlow/Keras', 'FastAPI', 'Flask', 'REST APIs', 'MongoDB']
       }
     ],
     box: [118, 467, 345, 243], depth: 0.1,
@@ -446,7 +448,7 @@ export const CARDS = [
     type: 'contact',
     eyebrow: 'ESTABLISH LINK // SECURE CHANNEL',
     title: 'Connect & Contact',
-    subtitle: 'Open for cybersecurity engineering, AI security, and blue-team roles',
+    subtitle: 'Targeting SOC Analyst, Cyber Analyst, or AI Security Engineer roles',
     desc: 'Direct communication channels, professional profiles, and terminal outro navigation.',
     tags: ['Email', 'LinkedIn', 'GitHub', 'Tenkasi, Tamil Nadu, India', 'Terminal Outro'],
     channels: [
@@ -461,7 +463,6 @@ export const CARDS = [
   }
 ];
 
-// the central figure: crop box in frame px (his lighting is baked in)
 export const PERSON = { x: 718, y: 483, w: 160, h: 335 };
 
 // the floor's lit ellipses (centre x, centre y, rx, ry) and the overhead ring,
