@@ -448,13 +448,13 @@ export const CARDS = [
     title: 'Connect & Contact',
     subtitle: 'Open for cybersecurity engineering, AI security, and blue-team roles',
     desc: 'Direct communication channels, professional profiles, and terminal outro navigation.',
-    tags: ['Email', 'LinkedIn', 'GitHub', 'Bengaluru, India', 'Terminal Outro'],
+    tags: ['Email', 'LinkedIn', 'GitHub', 'Tenkasi, Tamil Nadu, India', 'Terminal Outro'],
     channels: [
       { label: 'Direct Email', value: 'vrishinram4646@gmail.com', href: 'mailto:vrishinram4646@gmail.com' },
       { label: 'LinkedIn', value: 'linkedin.com/in/vrishin-ram-k', href: 'https://linkedin.com/in/vrishin-ram-k' },
       { label: 'GitHub', value: 'github.com/Vrishinram', href: 'https://github.com/Vrishinram' },
       { label: 'Phone', value: '+91 6380434366', href: 'tel:+916380434366' },
-      { label: 'Location', value: 'Bengaluru, Karnataka, India', href: null }
+      { label: 'Location', value: 'Tenkasi, Tamil Nadu, India', href: null }
     ],
     box: [1139, 478, 325, 234], depth: 0.1,
     tint: [0.31, 0.317, 0.302]
