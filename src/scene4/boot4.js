@@ -71,24 +71,26 @@ export async function initGallery() {
     <div class="g-modal__backdrop"></div>
     <div class="g-modal__box" role="dialog" aria-modal="true">
       <button type="button" class="g-modal__close" aria-label="Close details">&times;</button>
-      <div class="g-modal__content">
-        <span class="g-modal__eyebrow">ARSENAL INTEL // SYSTEM RECORD</span>
-        <h3 class="g-modal__title"></h3>
-        <p class="g-modal__desc"></p>
-        <div class="g-modal__tags"></div>
-        <div class="g-modal__actions">
-          <a class="g-modal__btn" href="https://github.com/Vrishinram" target="_blank" rel="noopener noreferrer">
-            <span>Explore Repository</span>
-            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 L12 4 M6 4 H12 V10"/></svg>
-          </a>
+      <div class="g-modal__scrollable">
+        <div class="g-modal__header">
+          <span class="g-modal__eyebrow"></span>
+          <h3 class="g-modal__title"></h3>
+          <p class="g-modal__subtitle"></p>
+        </div>
+        <div class="g-modal__body"></div>
+        <div class="g-modal__footer">
+          <div class="g-modal__tags"></div>
+          <div class="g-modal__actions"></div>
         </div>
       </div>
     </div>
   `;
   pinEl.appendChild(modal);
 
+  const eyebrowEl = modal.querySelector('.g-modal__eyebrow');
   const titleEl = modal.querySelector('.g-modal__title');
-  const descEl = modal.querySelector('.g-modal__desc');
+  const subtitleEl = modal.querySelector('.g-modal__subtitle');
+  const bodyEl = modal.querySelector('.g-modal__body');
   const tagsBox = modal.querySelector('.g-modal__tags');
   const actionsBox = modal.querySelector('.g-modal__actions');
   const closeBtn = modal.querySelector('.g-modal__close');
@@ -108,36 +110,436 @@ export async function initGallery() {
     el.addEventListener('click', (e) => {
       e.stopPropagation();
       const c = CARDS[i];
+      eyebrowEl.textContent = c.eyebrow || 'SYSTEM DOSSIER // CLASSIFIED';
       titleEl.textContent = c.title;
-      descEl.textContent = c.desc || 'Cybersecurity system architecture & research implementation.';
+      subtitleEl.textContent = c.subtitle || c.desc || '';
+
+      bodyEl.innerHTML = '';
       tagsBox.innerHTML = '';
-      (c.tags || ['Cybersecurity', 'AI Agents', 'Research']).forEach((tag) => {
+      actionsBox.innerHTML = '';
+
+      (c.tags || []).forEach((tag) => {
         const sp = document.createElement('span');
         sp.className = 'g-modal__tag';
         sp.textContent = tag;
         tagsBox.appendChild(sp);
       });
 
-      actionsBox.innerHTML = '';
-      if (c.live) {
-        const liveBtn = document.createElement('a');
-        liveBtn.className = 'g-modal__btn g-modal__btn--live';
-        liveBtn.href = c.live;
-        liveBtn.target = '_blank';
-        liveBtn.rel = 'noopener noreferrer';
-        liveBtn.style.background = 'rgba(0, 255, 136, 0.15)';
-        liveBtn.style.borderColor = 'rgba(0, 255, 136, 0.4)';
-        liveBtn.style.color = '#00FF88';
-        liveBtn.innerHTML = `<span>Launch Live Demo</span><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3" fill="#00FF88"/><path d="M4 12 L12 4 M6 4 H12 V10"/></svg>`;
-        actionsBox.appendChild(liveBtn);
+      if (c.type === 'timeline' && c.timeline) {
+        const wrap = document.createElement('div');
+        wrap.className = 'g-view g-view--timeline';
+        c.timeline.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'g-titem';
+          card.innerHTML = `
+            <div class="g-titem__head">
+              <div class="g-titem__role-co">
+                <h4 class="g-titem__role">${item.role}</h4>
+                <span class="g-titem__company">${item.company}</span>
+              </div>
+              <span class="g-titem__period">${item.period}</span>
+            </div>
+            <div class="g-titem__metrics">${item.metrics}</div>
+            <p class="g-titem__summary">${item.summary}</p>
+            <div class="g-titem__skills">
+              ${(item.skills || []).map(s => `<span class="g-titem__pill">${s}</span>`).join('')}
+            </div>
+          `;
+          wrap.appendChild(card);
+        });
+        bodyEl.appendChild(wrap);
+
+        const lnk = document.createElement('a');
+        lnk.className = 'g-modal__btn';
+        lnk.href = 'https://linkedin.com/in/vrishin-ram-k';
+        lnk.target = '_blank';
+        lnk.rel = 'noopener noreferrer';
+        lnk.innerHTML = `<span>Connect on LinkedIn</span><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 L12 4 M6 4 H12 V10"/></svg>`;
+        actionsBox.appendChild(lnk);
+
+        const gh = document.createElement('a');
+        gh.className = 'g-modal__btn g-modal__btn--sec';
+        gh.href = 'https://github.com/Vrishinram';
+        gh.target = '_blank';
+        gh.rel = 'noopener noreferrer';
+        gh.innerHTML = `<span>Explore GitHub</span><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 L12 4 M6 4 H12 V10"/></svg>`;
+        actionsBox.appendChild(gh);
       }
-      const repoBtn = document.createElement('a');
-      repoBtn.className = 'g-modal__btn';
-      repoBtn.href = c.github || 'https://github.com/Vrishinram';
-      repoBtn.target = '_blank';
-      repoBtn.rel = 'noopener noreferrer';
-      repoBtn.innerHTML = `<span>Source Code</span><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 L12 4 M6 4 H12 V10"/></svg>`;
-      actionsBox.appendChild(repoBtn);
+      else if (c.type === 'projects' && c.projects) {
+        const wrap = document.createElement('div');
+        wrap.className = 'g-view g-view--projects';
+        c.projects.forEach((proj) => {
+          const pCard = document.createElement('div');
+          pCard.className = 'g-pcard';
+          pCard.innerHTML = `
+            <div class="g-pcard__header">
+              <span class="g-pcard__badge">${proj.badge}</span>
+              <h4 class="g-pcard__name">${proj.name}</h4>
+            </div>
+            <p class="g-pcard__summary">${proj.summary}</p>
+            <div class="g-pcard__stack">
+              ${proj.stack.map(st => `<span class="g-pcard__chip">${st}</span>`).join('')}
+            </div>
+            <div class="g-pcard__actions">
+              <a class="g-pcard__link" href="${proj.github}" target="_blank" rel="noopener noreferrer">
+                <span>View Repository</span>
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 L12 4 M6 4 H12 V10"/></svg>
+              </a>
+            </div>
+          `;
+          wrap.appendChild(pCard);
+        });
+        bodyEl.appendChild(wrap);
+
+        const mainRepo = document.createElement('a');
+        mainRepo.className = 'g-modal__btn';
+        mainRepo.href = 'https://github.com/Vrishinram';
+        mainRepo.target = '_blank';
+        mainRepo.rel = 'noopener noreferrer';
+        mainRepo.innerHTML = `<span>All Repositories on GitHub</span><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 L12 4 M6 4 H12 V10"/></svg>`;
+        actionsBox.appendChild(mainRepo);
+      }
+      else if (c.type === 'architecture' && c.pipeline) {
+        const wrap = document.createElement('div');
+        wrap.className = 'g-view g-view--arch';
+        const flowBox = document.createElement('div');
+        flowBox.className = 'g-arch-flow';
+        c.pipeline.forEach((step, idx) => {
+          const stepEl = document.createElement('div');
+          stepEl.className = 'g-arch-step';
+          stepEl.innerHTML = `
+            <div class="g-arch-step__indicator">
+              <span class="g-arch-step__num">0${idx + 1}</span>
+              ${idx < c.pipeline.length - 1 ? '<span class="g-arch-step__line"></span>' : ''}
+            </div>
+            <div class="g-arch-step__content">
+              <h4 class="g-arch-step__stage">${step.stage}</h4>
+              <p class="g-arch-step__detail">${step.detail}</p>
+            </div>
+          `;
+          flowBox.appendChild(stepEl);
+        });
+        wrap.appendChild(flowBox);
+
+        const callout = document.createElement('div');
+        callout.className = 'g-arch-callout';
+        callout.innerHTML = `
+          <div class="g-arch-callout__title">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#00e5ff" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Autonomous Defensive Resilience Engine</span>
+          </div>
+          <p class="g-arch-callout__text">
+            Engineered to bridge enterprise SIEM log ingestion (50k+ logs/shift in Splunk) with zero-day deep learning threat categorization and real-time LLM agent incident response under 2 seconds.
+          </p>
+        `;
+        wrap.appendChild(callout);
+        bodyEl.appendChild(wrap);
+
+        const rep = document.createElement('a');
+        rep.className = 'g-modal__btn';
+        rep.href = 'https://github.com/Vrishinram/Cybersicker';
+        rep.target = '_blank';
+        rep.rel = 'noopener noreferrer';
+        rep.innerHTML = `<span>Inspect Architecture Source</span><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 L12 4 M6 4 H12 V10"/></svg>`;
+        actionsBox.appendChild(rep);
+      }
+      else if (c.type === 'ctf') {
+        const wrap = document.createElement('div');
+        wrap.className = 'g-view g-view--ctf';
+        if (c.stats) {
+          const statsGrid = document.createElement('div');
+          statsGrid.className = 'g-stat-grid';
+          c.stats.forEach(st => {
+            const sc = document.createElement('div');
+            sc.className = 'g-stat-card';
+            sc.innerHTML = `
+              <span class="g-stat-card__val">${st.value}</span>
+              <span class="g-stat-card__lbl">${st.label}</span>
+            `;
+            statsGrid.appendChild(sc);
+          });
+          wrap.appendChild(statsGrid);
+        }
+        if (c.highlights) {
+          const hlist = document.createElement('div');
+          hlist.className = 'g-highlight-list';
+          c.highlights.forEach(hl => {
+            const hitem = document.createElement('div');
+            hitem.className = 'g-hitem';
+            hitem.innerHTML = `
+              <h4 class="g-hitem__event">${hl.event}</h4>
+              <p class="g-hitem__detail">${hl.detail}</p>
+            `;
+            hlist.appendChild(hitem);
+          });
+          wrap.appendChild(hlist);
+        }
+        bodyEl.appendChild(wrap);
+
+        const thm = document.createElement('a');
+        thm.className = 'g-modal__btn';
+        thm.href = 'https://tryhackme.com/p/Vrishinram';
+        thm.target = '_blank';
+        thm.rel = 'noopener noreferrer';
+        thm.innerHTML = `<span>TryHackMe Profile</span><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 L12 4 M6 4 H12 V10"/></svg>`;
+        actionsBox.appendChild(thm);
+      }
+      else if (c.type === 'demos' && c.demos) {
+        const wrap = document.createElement('div');
+        wrap.className = 'g-view g-view--demos';
+        c.demos.forEach(d => {
+          const dCard = document.createElement('div');
+          dCard.className = 'g-dcard';
+          dCard.innerHTML = `
+            <div class="g-dcard__head">
+              <h4 class="g-dcard__title">${d.title}</h4>
+              <span class="g-dcard__pulse">LIVE ONLINE</span>
+            </div>
+            <p class="g-dcard__desc">${d.summary}</p>
+            <div class="g-dcard__links">
+              <a class="g-modal__btn g-modal__btn--live" href="${d.live}" target="_blank" rel="noopener noreferrer">
+                <span>Launch Tool</span>
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3" fill="#00FF88"/><path d="M4 12 L12 4 M6 4 H12 V10"/></svg>
+              </a>
+              <a class="g-pcard__link" href="${d.github}" target="_blank" rel="noopener noreferrer">
+                <span>GitHub Source</span>
+              </a>
+            </div>
+          `;
+          wrap.appendChild(dCard);
+        });
+        bodyEl.appendChild(wrap);
+      }
+      else if (c.type === 'tooling' && c.tools) {
+        const wrap = document.createElement('div');
+        wrap.className = 'g-view g-view--tooling';
+        c.tools.forEach(t => {
+          const tCard = document.createElement('div');
+          tCard.className = 'g-tcard';
+          tCard.innerHTML = `
+            <div class="g-tcard__head">
+              <span class="g-tcard__icon">⚡</span>
+              <h4 class="g-tcard__name">${t.name}</h4>
+            </div>
+            <p class="g-tcard__desc">${t.desc}</p>
+            <a class="g-pcard__link" href="${t.github}" target="_blank" rel="noopener noreferrer">
+              <span>View Tool Source</span>
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 L12 4 M6 4 H12 V10"/></svg>
+            </a>
+          `;
+          wrap.appendChild(tCard);
+        });
+        bodyEl.appendChild(wrap);
+      }
+      else if (c.type === 'bio' && c.bioData) {
+        const wrap = document.createElement('div');
+        wrap.className = 'g-view g-view--bio';
+        wrap.innerHTML = `
+          <div class="g-bio-section">
+            <h5 class="g-bio-section__title">ACADEMIC FOUNDATION</h5>
+            <div class="g-bio-card">
+              <div class="g-bio-card__deg">${c.bioData.degree}</div>
+              <div class="g-bio-card__inst">${c.bioData.institution}</div>
+            </div>
+          </div>
+          <blockquote class="g-bio-quote">
+            ${c.bioData.philosophy}
+          </blockquote>
+          <div class="g-bio-section">
+            <h5 class="g-bio-section__title">LEADERSHIP &amp; COMMUNITY</h5>
+            <ul class="g-bio-list">
+              ${c.bioData.leadership.map(l => `<li>${l}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+        bodyEl.appendChild(wrap);
+
+        const conn = document.createElement('a');
+        conn.className = 'g-modal__btn';
+        conn.href = 'https://linkedin.com/in/vrishin-ram-k';
+        conn.target = '_blank';
+        conn.rel = 'noopener noreferrer';
+        conn.innerHTML = `<span>Connect on LinkedIn</span><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 L12 4 M6 4 H12 V10"/></svg>`;
+        actionsBox.appendChild(conn);
+      }
+      else if (c.type === 'research' && c.researchData) {
+        const wrap = document.createElement('div');
+        wrap.className = 'g-view g-view--research';
+        const rd = c.researchData;
+        wrap.innerHTML = `
+          <div class="g-research-paper">
+            <span class="g-research-badge">PEER-REVIEWED PUBLICATION</span>
+            <h4 class="g-research-title">${rd.title}</h4>
+            <div class="g-research-journal">${rd.journal}</div>
+          </div>
+          <div class="g-stat-grid g-stat-grid--res">
+            ${rd.metrics.map(m => `
+              <div class="g-stat-card">
+                <span class="g-stat-card__val g-stat-card__val--cyan">${m.label}</span>
+                <span class="g-stat-card__lbl">${m.key}</span>
+              </div>
+            `).join('')}
+          </div>
+          <div class="g-research-abstract">
+            <div class="g-research-abstract__lbl">RESEARCH ABSTRACT &amp; CONTRIBUTIONS</div>
+            <p>${rd.abstract}</p>
+          </div>
+          <div class="g-research-conf">
+            <span class="g-research-conf__badge">CONFERENCE</span>
+            <p>${rd.conference}</p>
+          </div>
+        `;
+        bodyEl.appendChild(wrap);
+
+        const paperBtn = document.createElement('a');
+        paperBtn.className = 'g-modal__btn';
+        paperBtn.href = 'https://ijnrd.org';
+        paperBtn.target = '_blank';
+        paperBtn.rel = 'noopener noreferrer';
+        paperBtn.innerHTML = `<span>View Journal Reference (IJNRD)</span><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 L12 4 M6 4 H12 V10"/></svg>`;
+        actionsBox.appendChild(paperBtn);
+      }
+      else if (c.type === 'certifications' && c.badges) {
+        const wrap = document.createElement('div');
+        wrap.className = 'g-view g-view--certs';
+        const grid = document.createElement('div');
+        grid.className = 'g-cert-grid';
+        c.badges.forEach(b => {
+          const bCard = document.createElement('div');
+          bCard.className = 'g-cert-card';
+          bCard.innerHTML = `
+            <div class="g-cert-card__top">
+              <span class="g-cert-card__code">${b.code}</span>
+              <span class="g-cert-card__issuer">${b.issuer}</span>
+            </div>
+            <h4 class="g-cert-card__name">${b.name}</h4>
+            <p class="g-cert-card__desc">${b.desc}</p>
+          `;
+          grid.appendChild(bCard);
+        });
+        wrap.appendChild(grid);
+        bodyEl.appendChild(wrap);
+
+        const vBtn = document.createElement('a');
+        vBtn.className = 'g-modal__btn';
+        vBtn.href = 'https://linkedin.com/in/vrishin-ram-k';
+        vBtn.target = '_blank';
+        vBtn.rel = 'noopener noreferrer';
+        vBtn.innerHTML = `<span>Verify Badges on LinkedIn</span><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 L12 4 M6 4 H12 V10"/></svg>`;
+        actionsBox.appendChild(vBtn);
+      }
+      else if (c.type === 'opensource' && c.repos) {
+        const wrap = document.createElement('div');
+        wrap.className = 'g-view g-view--opensource';
+        c.repos.forEach(rp => {
+          const rCard = document.createElement('div');
+          rCard.className = 'g-rpcard';
+          rCard.innerHTML = `
+            <div class="g-rpcard__head">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5v-9zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8V1.5z"/></svg>
+              <h4 class="g-rpcard__name">${rp.name}</h4>
+            </div>
+            <p class="g-rpcard__desc">${rp.desc}</p>
+            <a class="g-pcard__link" href="${rp.url}" target="_blank" rel="noopener noreferrer">
+              <span>Inspect Codebase</span>
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 L12 4 M6 4 H12 V10"/></svg>
+            </a>
+          `;
+          wrap.appendChild(rCard);
+        });
+        bodyEl.appendChild(wrap);
+
+        const ghProfile = document.createElement('a');
+        ghProfile.className = 'g-modal__btn';
+        ghProfile.href = 'https://github.com/Vrishinram';
+        ghProfile.target = '_blank';
+        ghProfile.rel = 'noopener noreferrer';
+        ghProfile.innerHTML = `<span>View Full GitHub Profile</span><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 L12 4 M6 4 H12 V10"/></svg>`;
+        actionsBox.appendChild(ghProfile);
+      }
+      else if (c.type === 'skills' && c.skillMatrix) {
+        const wrap = document.createElement('div');
+        wrap.className = 'g-view g-view--skills';
+        c.skillMatrix.forEach(sm => {
+          const sSec = document.createElement('div');
+          sSec.className = 'g-sm-sec';
+          sSec.innerHTML = `
+            <h5 class="g-sm-sec__title">${sm.category}</h5>
+            <div class="g-sm-sec__chips">
+              ${sm.items.map(it => `<span class="g-sm-sec__chip">${it}</span>`).join('')}
+            </div>
+          `;
+          wrap.appendChild(sSec);
+        });
+        bodyEl.appendChild(wrap);
+      }
+      else if (c.type === 'contact') {
+        const wrap = document.createElement('div');
+        wrap.className = 'g-view g-view--contact';
+        const chList = document.createElement('div');
+        chList.className = 'g-channel-list';
+        (c.channels || []).forEach(ch => {
+          const elCh = document.createElement('div');
+          elCh.className = 'g-channel-card';
+          elCh.innerHTML = `
+            <span class="g-channel-card__lbl">${ch.label}</span>
+            ${ch.href ? `<a class="g-channel-card__val" href="${ch.href}" target="_blank" rel="noopener noreferrer">${ch.value}</a>` : `<span class="g-channel-card__val">${ch.value}</span>`}
+          `;
+          chList.appendChild(elCh);
+        });
+        wrap.appendChild(chList);
+        bodyEl.appendChild(wrap);
+
+        const outroBtn = document.createElement('button');
+        outroBtn.type = 'button';
+        outroBtn.className = 'g-modal__btn g-modal__btn--outro';
+        outroBtn.style.background = 'linear-gradient(135deg, #00FF88, #00E5FF)';
+        outroBtn.style.color = '#04080F';
+        outroBtn.style.fontWeight = '700';
+        outroBtn.innerHTML = `
+          <span>Navigate to Terminal Outro</span>
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2 L8 14 M3 9 L8 14 L13 9"/></svg>
+        `;
+        outroBtn.addEventListener('click', () => {
+          closeModal();
+          const fin = document.getElementById('fin');
+          if (fin) {
+            fin.scrollIntoView({ behavior: 'smooth' });
+          } else {
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+          }
+        });
+        actionsBox.appendChild(outroBtn);
+
+        const emailBtn = document.createElement('a');
+        emailBtn.className = 'g-modal__btn';
+        emailBtn.href = 'mailto:vrishinram4646@gmail.com';
+        emailBtn.innerHTML = `<span>Send Direct Email</span><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4 L8 9 L14 4"/></svg>`;
+        actionsBox.appendChild(emailBtn);
+      }
+      else {
+        const descP = document.createElement('p');
+        descP.className = 'g-modal__desc';
+        descP.textContent = c.desc || 'Cybersecurity engineering intelligence dossier.';
+        bodyEl.appendChild(descP);
+
+        if (c.live) {
+          const liveBtn = document.createElement('a');
+          liveBtn.className = 'g-modal__btn g-modal__btn--live';
+          liveBtn.href = c.live;
+          liveBtn.target = '_blank';
+          liveBtn.rel = 'noopener noreferrer';
+          liveBtn.innerHTML = `<span>Launch Live Demo</span>`;
+          actionsBox.appendChild(liveBtn);
+        }
+        const repoBtn = document.createElement('a');
+        repoBtn.className = 'g-modal__btn';
+        repoBtn.href = c.github || 'https://github.com/Vrishinram';
+        repoBtn.target = '_blank';
+        repoBtn.rel = 'noopener noreferrer';
+        repoBtn.innerHTML = `<span>Source Code</span>`;
+        actionsBox.appendChild(repoBtn);
+      }
 
       modal.classList.add('is-open');
       modal.setAttribute('aria-hidden', 'false');
