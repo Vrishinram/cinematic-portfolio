@@ -56,10 +56,7 @@ export async function initGallery() {
     el.style.setProperty('--i', String(i));   // float dephasing
     el.innerHTML = `<span class="g-card__in">`
       + `<img src="public/projects/${c.id}.png" alt="" draggable="false" loading="eager" decoding="async">`
-      + `<span class="g-card__hud">`
-      + `<span class="g-card__hud-num">${c.slot || String(i + 1).padStart(2, '0')}</span>`
-      + `<span class="g-card__hud-title">${c.shortTitle || c.title}</span>`
-      + `</span></span>`;
+      + `</span>`;
     deck.appendChild(el);
     return el;
   });
