@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B0F19,50:312E81,100:38BDF8&height=210&section=header&text=Cinematic%203D%20Portfolio&fontSize=46&fontColor=FFFFFF&fontAlignY=38&desc=Zero-Framework%20WebGL%20%26%20Custom%20GLSL%20Shader%20Experience&descAlignY=58&descSize=16" width="100%" alt="Cinematic 3D Portfolio Banner"/>
+<img src="docs/banner.svg" width="100%" alt="Cinematic 3D Portfolio Banner"/>
 
 <p>
   <strong>An atmospheric 5-scene WebGL portfolio for Vrishin Ram K — featuring a double-width alpha video compositor, distressed canvas typography, an interactive Chrono timeline dial, and a depth-sorted 3D project arsenal.</strong>
@@ -107,6 +107,6 @@ cinematic-portfolio/
   <a href="https://portfolio-vrishinrams-projects.vercel.app"><img src="https://img.shields.io/badge/Portfolio-00D4AA?style=for-the-badge&logo=googlechrome&logoColor=black" alt="Portfolio"/></a>
 </p>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B0F19,50:312E81,100:38BDF8&height=90&section=footer" width="100%" alt="Footer Wave"/>
+<img src="docs/footer.svg" width="100%" alt="Footer Wave"/>
 
 </div>

@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Cinematic 3D Portfolio — Zero-framework 5-scene WebGL world with custom GLSL shaders">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050811"/>
+      <stop offset="52%" stop-color="#0A1124"/>
+      <stop offset="100%" stop-color="#060A14"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF4500" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#F59E0B" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="embGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF4500"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="68%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF4500" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#F59E0B" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="orb1" cx="14%" cy="48%" r="36%">
+      <stop offset="0%" stop-color="#FF4500" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#F59E0B" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#FF4500" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb2" cx="88%" cy="18%" r="42%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.3"/>
+      <stop offset="60%" stop-color="#F59E0B" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gridFade" cx="52%" cy="45%" r="58%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="gridMask">
+      <rect width="1200" height="320" fill="url(#gridFade)"/>
+    </mask>
+    <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.2" fill="#F59E0B" fill-opacity="0.35"/>
+    </pattern>
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="1198" height="318" rx="20"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Base dark obsidian canvas -->
+    <rect width="1200" height="320" fill="url(#bgGrad)"/>
+    <rect width="1200" height="320" fill="url(#orb1)"/>
+    <rect width="1200" height="320" fill="url(#orb2)"/>
+    <rect width="1200" height="320" fill="url(#dotGrid)" mask="url(#gridMask)"/>
+
+    <!-- Subtle right-side geometric motif -->
+    
+            <g fill="none" opacity="0.2">
+              <ellipse cx="1080" cy="150" rx="125" ry="44" transform="rotate(-18 1080 150)" stroke="#FF4500" stroke-width="1.6"/>
+              <ellipse cx="1080" cy="150" rx="100" ry="62" transform="rotate(24 1080 150)" stroke="#38BDF8" stroke-width="1.4"/>
+              <circle cx="1080" cy="150" r="6" fill="#F59E0B"/>
+            </g>
+
+    <!-- Gentle animated holographic light sweep -->
+    <rect x="-320" y="-40" width="260" height="420" fill="url(#sweepGrad)" transform="skewX(-22)">
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="1760 0" dur="8.5s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Bottom ambient dual sine wave -->
+    <path d="M0 294 Q300 264 600 292 T1200 286 L1200 320 L0 320 Z" fill="url(#waveGrad)" opacity="0.22">
+      <animate attributeName="d" dur="14s" repeatCount="indefinite"
+        values="M0 294 Q300 264 600 292 T1200 286 L1200 320 L0 320 Z;
+                M0 286 Q300 306 600 278 T1200 296 L1200 320 L0 320 Z;
+                M0 294 Q300 264 600 292 T1200 286 L1200 320 L0 320 Z"/>
+    </path>
+    <path d="M0 302 Q320 278 640 300 T1200 292 L1200 320 L0 320 Z" fill="url(#waveGrad)" opacity="0.16">
+      <animate attributeName="d" dur="11s" repeatCount="indefinite"
+        values="M0 302 Q320 278 640 300 T1200 292 L1200 320 L0 320 Z;
+                M0 294 Q320 310 640 286 T1200 304 L1200 320 L0 320 Z;
+                M0 302 Q320 278 640 300 T1200 292 L1200 320 L0 320 Z"/>
+    </path>
+
+    <!-- Corner HUD reticle brackets -->
+    <g fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-opacity="0.45" stroke-linecap="round">
+      <path d="M24 44 V24 H44"/>
+      <path d="M1156 24 H1176 V44"/>
+      <path d="M24 276 V296 H44"/>
+      <path d="M1156 296 H1176 V276"/>
+    </g>
+
+    <!-- Top specular highlight bar -->
+    <line x1="60" y1="2" x2="1140" y2="2" stroke="url(#borderGrad)" stroke-width="2" opacity="0.85"/>
+
+    <!-- Left emblem squircle medallion -->
+    <circle cx="136" cy="156" r="82" fill="none" stroke="#FF4500" stroke-opacity="0.16" stroke-width="1.2" stroke-dasharray="6 6"/>
+    <rect x="68" y="88" width="136" height="136" rx="28" fill="#0B1328" fill-opacity="0.84" stroke="url(#embGrad)" stroke-width="2.2"/>
+    <rect x="74" y="94" width="124" height="124" rx="23" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <g transform="translate(136,156)">
+      
+            <circle cx="0" cy="0" r="29" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-dasharray="10 6" opacity="0.8">
+              <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="18s" repeatCount="indefinite"/>
+            </circle>
+            <polygon points="0,-24 22,16 -22,16" fill="#FF4500" fill-opacity="0.2" stroke="url(#embGrad)" stroke-width="2.8" stroke-linejoin="round"/>
+            <line x1="0" y1="-24" x2="0" y2="16" stroke="#F59E0B" stroke-width="1.8" opacity="0.8"/>
+            <circle cx="0" cy="2" r="4" fill="#FFFFFF"/>
+    </g>
+
+    <!-- Right-side HUD category pill -->
+    <rect x="248" y="54" width="218" height="28" rx="14" fill="#0F172A" fill-opacity="0.8" stroke="#FF4500" stroke-opacity="0.55" stroke-width="1.2"/>
+    <circle cx="266" cy="68" r="4" fill="#FF4500">
+      <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="279" y="72.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#FF4500">WEBGL / GLSL EXPERIENCE</text>
+
+    <!-- Main display title -->
+    <text x="246" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-0.8" fill="url(#titleGrad)">Cinematic 3D Portfolio</text>
+
+    <!-- Crisp subtitle -->
+    <text x="248" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="400" fill="#CBD5E1">Zero-framework 5-scene WebGL world with custom GLSL shaders</text>
+
+    <!-- Dynamic tech chips -->
+    <rect x="248" y="220" width="119" height="32" rx="8" fill="#0F172A" fill-opacity="0.72" stroke="#F59E0B" stroke-opacity="0.42" stroke-width="1"/>
+    <text x="307.5" y="241" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#E2E8F0">Custom GLSL</text>
+    <rect x="379" y="220" width="119" height="32" rx="8" fill="#0F172A" fill-opacity="0.72" stroke="#F59E0B" stroke-opacity="0.42" stroke-width="1"/>
+    <text x="438.5" y="241" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#E2E8F0">Alpha Matte</text>
+    <rect x="510" y="220" width="111" height="32" rx="8" fill="#0F172A" fill-opacity="0.72" stroke="#F59E0B" stroke-opacity="0.42" stroke-width="1"/>
+    <text x="565.5" y="241" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#E2E8F0">3D Arsenal</text>
+    <rect x="633" y="220" width="111" height="32" rx="8" fill="#0F172A" fill-opacity="0.72" stroke="#F59E0B" stroke-opacity="0.42" stroke-width="1"/>
+    <text x="688.5" y="241" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#E2E8F0">Vanilla ES</text>
+  </g>
+
+  <!-- Crisp outer rounded frame -->
+  <rect x="1" y="1" width="1198" height="318" rx="20" fill="none" stroke="url(#borderGrad)" stroke-width="1.8"/>
+</svg>
